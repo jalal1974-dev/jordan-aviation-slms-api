@@ -1,0 +1,684 @@
+Build a complete Node.js + Express + TypeScript + Prisma backend API for "Jordan Aviation Sick Leave Management System".
+
+This is a backend API that will serve a React frontend. Set up the ENTIRE foundation in this session.
+
+=== STEP 1: Initialize TypeScript + Express Project ===
+
+Create these config files:
+
+package.json with dependencies:
+- express, cors, helmet, morgan, dotenv
+- @prisma/client, prisma (dev)
+- jsonwebtoken, bcryptjs
+- express-validator
+- multer (file upload)
+- typescript, ts-node, @types/express, @types/cors, @types/jsonwebtoken, @types/bcryptjs, @types/multer, @types/node (dev)
+- nodemon (dev)
+
+tsconfig.json:
+- target: ES2020
+- module: commonjs
+- outDir: ./dist
+- rootDir: ./src
+- strict: true
+- esModuleInterop: true
+- resolveJsonModule: true
+
+.env file with this EXACT content:
+DATABASE_URL="postgresql://neondb_owner:npg_Yp5umt4oEIQC@ep-frosty-heart-alxpmwf9.c-3.eu-central-1.aws.neon.tech/neondb?sslmode=require"
+JWT_SECRET="jordan-aviation-slms-secret-key-2024"
+JWT_EXPIRES_IN="7d"
+PORT=3000
+CORS_ORIGIN="https://jordan-aviation-slms--jkgroup948.replit.app"
+NODE_ENV="development"
+
+=== STEP 2: Prisma Database Schema ===
+
+Create prisma/schema.prisma with ALL these models:
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  EMPLOYEE
+  COMPANY_DOCTOR
+  HR_MANAGER
+  HR_OFFICER
+}
+
+enum DoctorRank {
+  GP
+  RESIDENT
+  SPECIALIST
+  CONSULTANT
+}
+
+enum FacilityType {
+  GOVERNMENT_HOSPITAL
+  PRIVATE_HOSPITAL
+  PRIVATE_CLINIC
+  HEALTH_CENTER
+  PRIVATE_24H_CENTER
+  ROYAL_MEDICAL
+  UNIVERSITY_HOSPITAL
+  MILITARY_HOSPITAL
+}
+
+enum LeaveStatus {
+  SUBMITTED
+  PROCESSING
+  UNDER_REVIEW
+  DOCS_REQUESTED
+  EXAMINATION_REQUESTED
+  APPROVED
+  PARTIALLY_APPROVED
+  REJECTED
+}
+
+enum DoctorDecisionType {
+  APPROVE_ALL
+  APPROVE_PARTIAL
+  APPROVE_OVERRIDE
+  REJECT
+  REQUEST_EXAMINATION
+  REQUEST_DOCUMENTS
+  REFER_COMMITTEE
+}
+
+enum DocumentType {
+  SICK_LEAVE_CERTIFICATE
+  FINANCIAL_RECEIPT
+  PRESCRIPTION
+  LAB_RESULTS
+  XRAY_IMAGING
+  HOSPITAL_REPORT
+  OTHER
+}
+
+enum ViolationType {
+  FIRST_VIOLATION
+  SECOND_VIOLATION
+  THIRD_VIOLATION
+}
+
+enum NotificationType {
+  LEAVE_SUBMITTED
+  LEAVE_REVIEWED
+  DOCS_REQUESTED
+  EXAM_REQUESTED
+  RESULT_SENT
+  PENALTY_APPLIED
+  CIRCULAR
+}
+
+model Department {
+  id          String     @id @default(uuid())
+  nameEn      String
+  nameAr      String
+  code        String     @unique
+  employees   Employee[]
+  createdAt   DateTime   @default(now())
+}
+
+model Employee {
+  id              String              @id @default(uuid())
+  employeeNumber  String              @unique
+  nameEn          String
+  nameAr          String
+  email           String              @unique
+  password        String
+  phone           String?
+  role            UserRole            @default(EMPLOYEE)
+  departmentId    String
+  department      Department          @relation(fields: [departmentId], references: [id])
+  title           String?
+  titleAr         String?
+  avatar          String?
+  joinDate        DateTime            @default(now())
+  isActive        Boolean             @default(true)
+  sickLeaves      SickLeave[]
+  violations      EmployeeViolation[]
+  notifications   Notification[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+}
+
+model MedicalFacility {
+  id            String           @id @default(uuid())
+  nameEn        String
+  nameAr        String
+  type          FacilityType
+  trustScore    Float            @default(0.5)
+  totalLeaves   Int              @default(0)
+  flaggedLeaves Int              @default(0)
+  isBlocked     Boolean          @default(false)
+  blockReason   String?
+  city          String?
+  phone         String?
+  address       String?
+  sickLeaves    SickLeave[]
+  doctors       ExternalDoctor[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+}
+
+model ExternalDoctor {
+  id            String           @id @default(uuid())
+  nameEn        String
+  nameAr        String
+  rank          DoctorRank
+  specialty     String?
+  trustScore    Float            @default(0.5)
+  totalLeaves   Int              @default(0)
+  flaggedLeaves Int              @default(0)
+  licenseNumber String?
+  facilityId    String?
+  facility      MedicalFacility? @relation(fields: [facilityId], references: [id])
+  sickLeaves    SickLeave[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+}
+
+model SickLeave {
+  id                String             @id @default(uuid())
+  referenceNumber   String             @unique
+  employeeId        String
+  employee          Employee           @relation(fields: [employeeId], references: [id])
+  doctorId          String?
+  doctor            ExternalDoctor?    @relation(fields: [doctorId], references: [id])
+  facilityId        String?
+  facility          MedicalFacility?   @relation(fields: [facilityId], references: [id])
+  fromDate          DateTime
+  toDate            DateTime
+  totalDays         Int
+  approvedDays      Int?
+  rejectedDays      Int?
+  status            LeaveStatus        @default(SUBMITTED)
+  employeeComment   String?
+  symptoms          String?
+  diagnosis         String?
+  icdCode           String?
+  isHospitalized    Boolean            @default(false)
+  isChronicDisease  Boolean            @default(false)
+  documents         UploadedDocument[]
+  decision          DoctorDecision?
+  examination       ExaminationRequest?
+  violations        EmployeeViolation[]
+  aiAnalysis        Json?
+  resultEmailSent   Boolean            @default(false)
+  resultEmailSentAt DateTime?
+  submittedAt       DateTime           @default(now())
+  reviewedAt        DateTime?
+  decidedAt         DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+}
+
+model UploadedDocument {
+  id                    String       @id @default(uuid())
+  leaveId               String
+  leave                 SickLeave    @relation(fields: [leaveId], references: [id])
+  fileName              String
+  fileSize              Int
+  fileType              String
+  fileUrl               String
+  documentType          DocumentType?
+  aiClassification      String?
+  aiConfidence          Float?
+  extractedText         String?
+  hasStamp              Boolean      @default(false)
+  hasDoctorSignature    Boolean      @default(false)
+  hasFacilityStamp      Boolean      @default(false)
+  hasMedicalRecordStamp Boolean      @default(false)
+  isTampered            Boolean      @default(false)
+  uploadedAt            DateTime     @default(now())
+}
+
+model DoctorDecision {
+  id                     String            @id @default(uuid())
+  leaveId                String            @unique
+  leave                  SickLeave         @relation(fields: [leaveId], references: [id])
+  decision               DoctorDecisionType
+  medicalAssessment      String?
+  isMedicallyJustified   String?
+  instructionsToEmployee String?
+  recommendationsToAdmin String?
+  approvedFromDate       DateTime?
+  approvedToDate         DateTime?
+  rejectionReasons       String[]
+  overrideReason         String?
+  blacklistDoctor        Boolean           @default(false)
+  blacklistDoctorReason  String?
+  blacklistFacility      Boolean           @default(false)
+  blacklistFacilityReason String?
+  decidedBy              String
+  decidedAt              DateTime          @default(now())
+}
+
+model ExaminationRequest {
+  id                   String    @id @default(uuid())
+  leaveId              String    @unique
+  leave                SickLeave @relation(fields: [leaveId], references: [id])
+  examDate             DateTime
+  examTime             String
+  location             String
+  locationAr           String?
+  purpose              String
+  mustBringItems       String[]
+  noteToEmployee       String?
+  employeeConfirmed    Boolean   @default(false)
+  employeeAttended     Boolean?
+  findings             String?
+  vitalSigns           Json?
+  documentVerification String?
+  medicalOpinion       String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model EmployeeViolation {
+  id                   String        @id @default(uuid())
+  employeeId           String
+  employee             Employee      @relation(fields: [employeeId], references: [id])
+  leaveId              String
+  leave                SickLeave     @relation(fields: [leaveId], references: [id])
+  violationType        ViolationType
+  violationNumber      Int
+  penaltyDescriptionEn String?
+  penaltyDescriptionAr String?
+  salaryDeductionDays  Int           @default(0)
+  unpaidDays           Int           @default(0)
+  isRevoked            Boolean       @default(false)
+  appliedBy            String?
+  appliedAt            DateTime      @default(now())
+}
+
+model Circular {
+  id        String   @id @default(uuid())
+  titleEn   String
+  titleAr   String
+  contentEn String
+  contentAr String
+  type      String   @default("update")
+  isActive  Boolean  @default(true)
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlacklistedEntity {
+  id         String   @id @default(uuid())
+  entityType String
+  entityId   String
+  entityName String
+  reason     String
+  blockedBy  String
+  blockedAt  DateTime @default(now())
+  isActive   Boolean  @default(true)
+}
+
+model Notification {
+  id             String           @id @default(uuid())
+  employeeId     String
+  employee       Employee         @relation(fields: [employeeId], references: [id])
+  titleEn        String
+  titleAr        String
+  messageEn      String
+  messageAr      String
+  type           NotificationType
+  isRead         Boolean          @default(false)
+  relatedLeaveId String?
+  createdAt      DateTime         @default(now())
+}
+
+=== STEP 3: Create Express Server ===
+
+Create src/index.ts:
+- Import express, cors, helmet, morgan, dotenv
+- Load dotenv config
+- Configure middleware (cors with CORS_ORIGIN from env, helmet, morgan dev, json parser with 10mb limit)
+- Mount route groups:
+  - /api/auth → authRoutes
+  - /api/employees → employeeRoutes
+  - /api/leaves → leaveRoutes
+  - /api/facilities → facilityRoutes
+  - /api/doctors → doctorRoutes
+  - /api/circulars → circularRoutes
+  - /api/penalties → penaltyRoutes
+  - /api/notifications → notificationRoutes
+  - /api/reports → reportRoutes
+- Health check: GET /api/health → { status: 'ok', timestamp, database: 'connected' }
+- Global error handler middleware
+- Listen on PORT from env (default 3000)
+
+Create src/lib/prisma.ts:
+- Export singleton PrismaClient instance (important for Replit)
+
+Create src/middleware/auth.ts:
+- authenticateToken middleware: extracts Bearer token from Authorization header, verifies JWT, finds user in database, attaches user to req.user
+- authorizeRoles(...roles: UserRole[]) middleware: checks if req.user.role is in allowed roles, returns 403 if not
+
+Create src/middleware/errorHandler.ts:
+- Global error handler: catches all errors, returns JSON { success: false, message, error: details in dev mode only }
+
+=== STEP 4: Auth Routes (COMPLETE IMPLEMENTATION) ===
+
+Create src/routes/auth.ts with FULL working code:
+
+POST /register:
+- Validate: nameEn, nameAr, email (must end with @jordanaviation.jo), password (min 6 chars), employeeNumber, departmentId
+- Check email not already registered
+- Hash password with bcryptjs (salt 10)
+- Create employee in database
+- Generate JWT token
+- Return { success: true, token, user: { id, nameEn, nameAr, email, role, department } }
+
+POST /login:
+- Validate: email, password
+- Find employee by email (include department)
+- Compare password with bcryptjs
+- Generate JWT token
+- Return { success: true, token, user: { id, nameEn, nameAr, email, role, department, employeeNumber } }
+
+GET /me:
+- Requires authenticateToken middleware
+- Return current user from req.user with department info
+
+Create src/utils/jwt.ts:
+- generateToken(userId: string, role: UserRole): string → signs JWT with JWT_SECRET, expires in JWT_EXPIRES_IN
+- verifyToken(token: string): { userId: string, role: UserRole } → verifies and returns payload
+
+=== STEP 5: Employee Routes ===
+
+Create src/routes/employees.ts:
+
+GET / (HR_MANAGER, HR_OFFICER, COMPANY_DOCTOR):
+- Query params: search, departmentId, role, page, limit
+- Return paginated employees with department, leave count, violation count
+
+GET /:id (authenticated):
+- Return employee with department, recent leaves, violations, leave balance
+
+PUT /:id (HR_MANAGER):
+- Update employee fields (name, department, title, isActive)
+
+=== STEP 6: Leave Routes ===
+
+Create src/routes/leaves.ts:
+
+GET / (authenticated):
+- If EMPLOYEE: return only their leaves
+- If COMPANY_DOCTOR: return leaves with status UNDER_REVIEW, SUBMITTED, PROCESSING
+- If HR_MANAGER/HR_OFFICER: return all leaves
+- Query params: status, employeeId, departmentId, doctorId, facilityId, fromDate, toDate, search, page, limit
+- Include: employee (with department), doctor, facility, documents, decision
+- Sort by submittedAt desc
+
+GET /:id (authenticated):
+- Return full leave detail with ALL relations
+- Employee can only see own leave
+- Doctor and HR can see any
+
+POST / (EMPLOYEE):
+- Validate: fromDate, toDate, employeeComment, symptoms
+- Auto-generate referenceNumber: SL-2024-XXXX (sequential)
+- Calculate totalDays from date range
+- Set status to SUBMITTED
+- Create notification for COMPANY_DOCTOR
+- Return created leave
+
+PUT /:id/status (COMPANY_DOCTOR, HR_MANAGER):
+- Update leave status
+- Create notification for employee
+
+POST /:id/decision (COMPANY_DOCTOR):
+- Validate decision data based on DoctorDecisionType
+- Create DoctorDecision record
+- Update leave status based on decision:
+  - APPROVE_ALL → APPROVED, set approvedDays = totalDays
+  - APPROVE_PARTIAL → PARTIALLY_APPROVED, set approvedDays and rejectedDays
+  - APPROVE_OVERRIDE → APPROVED with override reason
+  - REJECT → REJECTED
+  - REQUEST_EXAMINATION → EXAMINATION_REQUESTED, create ExaminationRequest
+  - REQUEST_DOCUMENTS → DOCS_REQUESTED
+  - REFER_COMMITTEE → UNDER_REVIEW
+- Create notification for employee
+- If blacklist recommended, create BlacklistedEntity
+- Return updated leave
+
+=== STEP 7: Facility Routes ===
+
+Create src/routes/facilities.ts:
+
+GET / (authenticated):
+- Return all facilities with stats (totalLeaves, flaggedLeaves, trustScore)
+- Query params: search, type, isBlocked
+
+POST / (HR_MANAGER):
+- Create new facility
+
+PUT /:id (HR_MANAGER, COMPANY_DOCTOR):
+- Update facility details
+
+PUT /:id/block (HR_MANAGER):
+- Toggle isBlocked status
+- If blocking, require blockReason
+- Create BlacklistedEntity if blocking
+
+=== STEP 8: Doctor Routes ===
+
+Create src/routes/doctors.ts:
+
+GET / (authenticated):
+- Return all external doctors with stats
+- Query params: search, rank, facilityId
+
+POST / (HR_MANAGER):
+- Create new doctor
+
+PUT /:id (HR_MANAGER, COMPANY_DOCTOR):
+- Update doctor details
+
+=== STEP 9: Circular Routes ===
+
+Create src/routes/circulars.ts:
+
+GET / (authenticated):
+- Return circulars (active ones for employees, all for HR)
+- Query params: type, isActive, search
+
+POST / (HR_MANAGER):
+- Create circular
+- Create notification for all employees
+
+PUT /:id (HR_MANAGER):
+- Update circular
+
+DELETE /:id (HR_MANAGER):
+- Soft delete (set isActive to false)
+
+=== STEP 10: Penalty Routes ===
+
+Create src/routes/penalties.ts:
+
+GET / (HR_MANAGER, HR_OFFICER):
+- Return all violations/penalties
+- Include employee and leave info
+- Query params: employeeId, violationType, isRevoked
+
+POST / (HR_MANAGER):
+- Apply penalty to employee
+- Validate: employeeId, leaveId, violationType
+- Auto-calculate penalty based on violation number:
+  - 1st: Written warning
+  - 2nd: 1 day salary deduction
+  - 3rd: 3 days salary deduction + unpaid leave days
+- Create notification for employee
+- Return created violation
+
+PUT /:id/revoke (HR_MANAGER):
+- Set isRevoked to true
+- Create notification for employee
+
+=== STEP 11: Notification Routes ===
+
+Create src/routes/notifications.ts:
+
+GET / (authenticated):
+- Return notifications for current user
+- Sorted by createdAt desc
+- Query params: isRead, type, page, limit
+
+PUT /:id/read (authenticated):
+- Mark single notification as read
+- Verify notification belongs to current user
+
+PUT /read-all (authenticated):
+- Mark all user notifications as read
+
+GET /unread-count (authenticated):
+- Return count of unread notifications
+
+=== STEP 12: Report Routes ===
+
+Create src/routes/reports.ts (HR_MANAGER, HR_OFFICER):
+
+GET /overview:
+- Total leaves, approved, rejected, pending
+- Average processing time
+- Total violations
+- Monthly trend data (last 12 months)
+
+GET /by-department:
+- Leave count per department
+- Approval rate per department
+- Average days per department
+
+GET /by-doctor:
+- Leaves per external doctor
+- Trust scores
+- Flag rates
+
+GET /by-facility:
+- Leaves per facility
+- Trust scores
+- Blocked facilities
+
+GET /violations:
+- Total violations by type
+- Monthly violation trend
+- Employees with most violations
+
+=== STEP 13: Database Seed Script ===
+
+Create prisma/seed.ts with COMPLETE seed data:
+
+10 Departments:
+1. Flight Operations (عمليات الطيران) - FO
+2. Cabin Crew (طاقم الضيافة) - CC
+3. Engineering & Maintenance (الهندسة والصيانة) - EM
+4. Ground Operations (العمليات الأرضية) - GO
+5. Customer Service (خدمة العملاء) - CS
+6. Finance (المالية) - FN
+7. Human Resources (الموارد البشرية) - HR
+8. IT Department (تكنولوجيا المعلومات) - IT
+9. Safety & Quality (السلامة والجودة) - SQ
+10. Commercial (التجاري) - CM
+
+8 Employees (password "Test1234" hashed with bcryptjs):
+1. Ahmed Al-Ahmad (أحمد الأحمد) - employee@jordanaviation.jo - EMPLOYEE - Flight Ops - JA-1001
+2. Fatima Al-Hassan (فاطمة الحسن) - fatima@jordanaviation.jo - EMPLOYEE - Cabin Crew - JA-1002
+3. Omar Al-Rashid (عمر الراشد) - omar@jordanaviation.jo - EMPLOYEE - Engineering - JA-1003
+4. Sara Al-Momani (سارة المعاني) - sara@jordanaviation.jo - EMPLOYEE - Customer Service - JA-1004
+5. Mohammad Al-Khatib (محمد الخطيب) - mohammad@jordanaviation.jo - EMPLOYEE - Ground Ops - JA-1005
+6. Dr. Jalal Al-Khashman (د. جلال الخشمان) - doctor@jordanaviation.jo - COMPANY_DOCTOR - HR - JA-2001
+7. Rania Qasim (رانيا قاسم) - admin@jordanaviation.jo - HR_MANAGER - HR - JA-3001
+8. Layla Al-Nabulsi (ليلى النابلسي) - layla@jordanaviation.jo - HR_OFFICER - HR - JA-3002
+
+6 External Doctors:
+1. Dr. Khaled Mansour (GP, trust: 0.85, Al-Khalidi Hospital)
+2. Dr. Nadia Jabari (Specialist, trust: 0.92, Jordan Hospital)
+3. Dr. Tariq Haddad (Consultant, trust: 0.95, King Hussein Medical)
+4. Dr. Lina Sawafta (GP, trust: 0.45, Quick Care 24h)
+5. Dr. Fadi Obeidat (Resident, trust: 0.30, Night Care Center)
+6. Dr. Reem Ababneh (Specialist, trust: 0.78, Islamic Hospital)
+
+8 Medical Facilities:
+1. Al-Khalidi Hospital (Private Hospital, trust: 0.88, not blocked)
+2. Jordan Hospital (Private Hospital, trust: 0.90, not blocked)
+3. King Hussein Medical Center (Military Hospital, trust: 0.95, not blocked)
+4. Islamic Hospital (Private Hospital, trust: 0.82, not blocked)
+5. Quick Care 24h Center (Private 24h Center, trust: 0.35, BLOCKED - "Repeated fraudulent certificates")
+6. Night Care Center (Private 24h Center, trust: 0.25, BLOCKED - "Multiple tampered documents detected")
+7. Al-Bashir Government Hospital (Government Hospital, trust: 0.85, not blocked)
+8. University of Jordan Hospital (University Hospital, trust: 0.91, not blocked)
+
+10 Sick Leaves (covering all 8 statuses):
+1. Ahmed - APPROVED - 3 days - Dr. Khaled - Al-Khalidi - Flu
+2. Ahmed - REJECTED - 2 days - Dr. Lina - Quick Care 24h - Back pain (blocked facility)
+3. Ahmed - SUBMITTED - 1 day - today's date - Headache
+4. Fatima - UNDER_REVIEW - 4 days - Dr. Nadia - Jordan Hospital - Respiratory infection
+5. Fatima - APPROVED - 2 days - Dr. Tariq - King Hussein - Surgery follow-up
+6. Omar - PARTIALLY_APPROVED - 5 days (3 approved) - Dr. Reem - Islamic Hospital - Knee injury
+7. Omar - DOCS_REQUESTED - 3 days - Dr. Khaled - Al-Khalidi - Stomach illness
+8. Sara - EXAMINATION_REQUESTED - 7 days - Dr. Fadi - Night Care - Chronic back pain (suspicious)
+9. Sara - PROCESSING - 2 days - Dr. Nadia - Jordan Hospital - Migraine
+10. Mohammad - APPROVED - 1 day - Dr. Tariq - King Hussein - Dental procedure
+
+Include DoctorDecision records for leaves 1, 2, 5, 6.
+Include ExaminationRequest for leave 8.
+Include 1 EmployeeViolation for Ahmed (leave 2 rejection).
+Include 3 Circulars (Policy update, Blacklist notice, Reminder).
+Include 8+ Notifications for various employees.
+
+=== STEP 14: Package.json Scripts ===
+
+"scripts": {
+  "dev": "nodemon --exec ts-node src/index.ts",
+  "build": "tsc",
+  "start": "node dist/index.js",
+  "db:push": "prisma db push",
+  "db:seed": "npx prisma db seed",
+  "db:studio": "npx prisma studio",
+  "db:generate": "npx prisma generate",
+  "db:reset": "prisma db push --force-reset && npx prisma db seed"
+}
+
+"prisma": {
+  "seed": "ts-node prisma/seed.ts"
+}
+
+=== STEP 15: Replit Configuration ===
+
+Create .replit file:
+run = "npm run dev"
+entrypoint = "src/index.ts"
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+NODE_ENV = "development"
+
+=== CRITICAL REQUIREMENTS ===
+
+1. ALL routes must be FULLY IMPLEMENTED with real database queries (NOT placeholders)
+2. ALL Prisma queries must use proper includes, where clauses, pagination
+3. Auth routes must work completely with JWT
+4. Role-based access control on every route
+5. Input validation using express-validator on all POST/PUT routes
+6. Proper error handling with try-catch on every route handler
+7. Consistent response format: { success: true/false, data/message/error }
+8. Pagination format: { success: true, data: [...], pagination: { page, limit, total, totalPages } }
+9. Seed script must create ALL data successfully
+10. Server must start without errors
+11. Use bcryptjs (NOT bcrypt) for Replit compatibility
+12. TypeScript strict mode with proper types
+13. Export router from each route file using express.Router()
+14. CORS must allow the frontend URL from env
