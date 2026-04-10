@@ -6,11 +6,12 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
-const corsOrigin = process.env["CORS_ORIGIN"];
 app.use(
   cors({
-    origin: corsOrigin ? [corsOrigin, /\.replit\.app$/, /\.replit\.dev$/] : true,
+    origin: true,
     credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
