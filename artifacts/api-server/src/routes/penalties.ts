@@ -8,12 +8,20 @@ const router: IRouter = Router();
 router.get(
   "/penalties",
   authenticateToken,
-  authorizeRoles("HR_MANAGER", "HR_OFFICER"),
   async (req: AuthenticatedRequest, res): Promise<void> => {
+    const user = req.user!;
     const { employeeId, violationType, isRevoked } = req.query as Record<string, string>;
     const conditions = [];
-    if (employeeId) conditions.push(eq(employeeViolationsTable.employeeId, employeeId));
-    if (violationType) conditions.push(eq(employeeViolationsTable.violationType, violationType as "FIRST_VIOLATION" | "SECOND_VIOLATION" | "THIRD_VIOLATION"));
+
+    if (user.role === "EMPLOYEE") {
+      conditions.push(eq(employeeViolationsTable.employeeId, user.id));
+    } else if (user.role === "COMPANY_DOCTOR") {
+      conditions.push(eq(employeeViolationsTable.employeeId, user.id));
+    } else {
+      if (employeeId) conditions.push(eq(employeeViolationsTable.employeeId, employeeId));
+    }
+
+    if (violationType) conditions.push(eq(employeeViolationsTable.violationType, violationType as any));
     if (isRevoked !== undefined) conditions.push(eq(employeeViolationsTable.isRevoked, isRevoked === "true"));
 
     const violations = await db
