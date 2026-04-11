@@ -9,6 +9,7 @@ import circularsRouter from "./circulars";
 import penaltiesRouter from "./penalties";
 import notificationsRouter from "./notifications";
 import reportsRouter from "./reports";
+import documentsRouter from "./documents";
 
 const router: IRouter = Router();
 
@@ -22,5 +23,6 @@ router.use(circularsRouter);
 router.use(penaltiesRouter);
 router.use(notificationsRouter);
 router.use(reportsRouter);
+router.use(documentsRouter);
 
 export default router;
