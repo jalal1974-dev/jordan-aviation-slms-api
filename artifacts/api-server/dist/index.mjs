@@ -62342,11 +62342,17 @@ var router8 = (0, import_express8.Router)();
 router8.get(
   "/penalties",
   authenticateToken,
-  authorizeRoles("HR_MANAGER", "HR_OFFICER"),
   async (req, res) => {
+    const user = req.user;
     const { employeeId, violationType, isRevoked } = req.query;
     const conditions = [];
-    if (employeeId) conditions.push(eq(employeeViolationsTable.employeeId, employeeId));
+    if (user.role === "EMPLOYEE") {
+      conditions.push(eq(employeeViolationsTable.employeeId, user.id));
+    } else if (user.role === "COMPANY_DOCTOR") {
+      conditions.push(eq(employeeViolationsTable.employeeId, user.id));
+    } else {
+      if (employeeId) conditions.push(eq(employeeViolationsTable.employeeId, employeeId));
+    }
     if (violationType) conditions.push(eq(employeeViolationsTable.violationType, violationType));
     if (isRevoked !== void 0) conditions.push(eq(employeeViolationsTable.isRevoked, isRevoked === "true"));
     const violations = await db.select().from(employeeViolationsTable).where(conditions.length > 0 ? and(...conditions) : void 0).orderBy(employeeViolationsTable.appliedAt);
