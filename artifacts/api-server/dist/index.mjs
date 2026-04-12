@@ -20485,27 +20485,27 @@ var require_router = __commonJS({
     var slice = Array.prototype.slice;
     var flatten = Array.prototype.flat;
     var methods = METHODS.map((method) => method.toLowerCase());
-    module.exports = Router13;
+    module.exports = Router14;
     module.exports.Route = Route;
-    function Router13(options) {
-      if (!(this instanceof Router13)) {
-        return new Router13(options);
+    function Router14(options) {
+      if (!(this instanceof Router14)) {
+        return new Router14(options);
       }
       const opts = options || {};
-      function router13(req, res, next) {
-        router13.handle(req, res, next);
+      function router14(req, res, next) {
+        router14.handle(req, res, next);
       }
-      Object.setPrototypeOf(router13, this);
-      router13.caseSensitive = opts.caseSensitive;
-      router13.mergeParams = opts.mergeParams;
-      router13.params = {};
-      router13.strict = opts.strict;
-      router13.stack = [];
-      return router13;
+      Object.setPrototypeOf(router14, this);
+      router14.caseSensitive = opts.caseSensitive;
+      router14.mergeParams = opts.mergeParams;
+      router14.params = {};
+      router14.strict = opts.strict;
+      router14.stack = [];
+      return router14;
     }
-    Router13.prototype = function() {
+    Router14.prototype = function() {
     };
-    Router13.prototype.param = function param(name, fn) {
+    Router14.prototype.param = function param(name, fn) {
       if (!name) {
         throw new TypeError("argument name is required");
       }
@@ -20525,7 +20525,7 @@ var require_router = __commonJS({
       params.push(fn);
       return this;
     };
-    Router13.prototype.handle = function handle(req, res, callback) {
+    Router14.prototype.handle = function handle(req, res, callback) {
       if (!callback) {
         throw new TypeError("argument callback is required");
       }
@@ -20652,7 +20652,7 @@ var require_router = __commonJS({
         }
       }
     };
-    Router13.prototype.use = function use(handler) {
+    Router14.prototype.use = function use(handler) {
       let offset = 0;
       let path = "/";
       if (typeof handler !== "function") {
@@ -20685,7 +20685,7 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router13.prototype.route = function route(path) {
+    Router14.prototype.route = function route(path) {
       const route2 = new Route(path);
       const layer = new Layer(path, {
         sensitive: this.caseSensitive,
@@ -20700,7 +20700,7 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      Router13.prototype[method] = function(path) {
+      Router14.prototype[method] = function(path) {
         const route = this.route(path);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
@@ -20883,13 +20883,13 @@ var require_application = __commonJS({
     var compileTrust = require_utils3().compileTrust;
     var resolve = __require("node:path").resolve;
     var once = require_once();
-    var Router13 = require_router();
+    var Router14 = require_router();
     var slice = Array.prototype.slice;
     var flatten = Array.prototype.flat;
     var app2 = exports = module.exports = {};
     var trustProxyDefaultSymbol = "@@symbol:trust_proxy_default";
     app2.init = function init() {
-      var router13 = null;
+      var router14 = null;
       this.cache = /* @__PURE__ */ Object.create(null);
       this.engines = /* @__PURE__ */ Object.create(null);
       this.settings = /* @__PURE__ */ Object.create(null);
@@ -20898,13 +20898,13 @@ var require_application = __commonJS({
         configurable: true,
         enumerable: true,
         get: function getrouter() {
-          if (router13 === null) {
-            router13 = new Router13({
+          if (router14 === null) {
+            router14 = new Router14({
               caseSensitive: this.enabled("case sensitive routing"),
               strict: this.enabled("strict routing")
             });
           }
-          return router13;
+          return router14;
         }
       });
     };
@@ -20975,15 +20975,15 @@ var require_application = __commonJS({
       if (fns.length === 0) {
         throw new TypeError("app.use() requires a middleware function");
       }
-      var router13 = this.router;
+      var router14 = this.router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router13.use(path, fn2);
+          return router14.use(path, fn2);
         }
         debug(".use app under %s", path);
         fn2.mountpath = path;
         fn2.parent = this;
-        router13.use(path, function mounted_app(req, res, next) {
+        router14.use(path, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             Object.setPrototypeOf(req, orig.request);
@@ -23510,7 +23510,7 @@ var require_express = __commonJS({
     var EventEmitter = __require("node:events").EventEmitter;
     var mixin = require_merge_descriptors();
     var proto = require_application();
-    var Router13 = require_router();
+    var Router14 = require_router();
     var req = require_request();
     var res = require_response();
     exports = module.exports = createApplication;
@@ -23532,8 +23532,8 @@ var require_express = __commonJS({
     exports.application = proto;
     exports.request = req;
     exports.response = res;
-    exports.Route = Router13.Route;
-    exports.Router = Router13;
+    exports.Route = Router14.Route;
+    exports.Router = Router14;
     exports.json = bodyParser.json;
     exports.raw = bodyParser.raw;
     exports.static = require_serve_static();
@@ -29183,7 +29183,7 @@ var require_binaryParsers = __commonJS({
       };
       return parse3(dims, elementType);
     };
-    var parseText = function(value) {
+    var parseText2 = function(value) {
       return value.toString("utf8");
     };
     var parseBool = function(value) {
@@ -29206,7 +29206,7 @@ var require_binaryParsers = __commonJS({
       register(1016, parseArray);
       register(1008, parseArray);
       register(1009, parseArray);
-      register(25, parseText);
+      register(25, parseText2);
     };
     module.exports = {
       init
@@ -37245,12 +37245,12 @@ var require_jsonwebtoken = __commonJS({
 });
 
 // src/app.ts
-var import_express13 = __toESM(require_express2(), 1);
+var import_express14 = __toESM(require_express2(), 1);
 var import_cors = __toESM(require_lib3(), 1);
 var import_pino_http = __toESM(require_logger(), 1);
 
 // src/routes/index.ts
-var import_express12 = __toESM(require_express2(), 1);
+var import_express13 = __toESM(require_express2(), 1);
 
 // src/routes/health.ts
 var import_express = __toESM(require_express2(), 1);
@@ -41860,10 +41860,10 @@ function pgEnumObjectWithSchema(enumName, values, schema) {
 // ../../node_modules/.pnpm/drizzle-orm@0.45.1_@types+pg@8.18.0_pg@8.20.0/node_modules/drizzle-orm/subquery.js
 var Subquery = class {
   static [entityKind] = "Subquery";
-  constructor(sql2, fields, alias, isWith = false, usedTables = []) {
+  constructor(sql3, fields, alias, isWith = false, usedTables = []) {
     this._ = {
       brand: "Subquery",
-      sql: sql2,
+      sql: sql3,
       selectedFields: fields,
       alias,
       isWith,
@@ -42264,19 +42264,19 @@ function sql(strings, ...params) {
   }
   return new SQL(queryChunks);
 }
-((sql2) => {
+((sql22) => {
   function empty() {
     return new SQL([]);
   }
-  sql2.empty = empty;
+  sql22.empty = empty;
   function fromList(list) {
     return new SQL(list);
   }
-  sql2.fromList = fromList;
+  sql22.fromList = fromList;
   function raw(str) {
     return new SQL([new StringChunk(str)]);
   }
-  sql2.raw = raw;
+  sql22.raw = raw;
   function join(chunks, separator) {
     const result = [];
     for (const [i, chunk] of chunks.entries()) {
@@ -42287,24 +42287,24 @@ function sql(strings, ...params) {
     }
     return new SQL(result);
   }
-  sql2.join = join;
+  sql22.join = join;
   function identifier(value) {
     return new Name(value);
   }
-  sql2.identifier = identifier;
+  sql22.identifier = identifier;
   function placeholder2(name2) {
     return new Placeholder(name2);
   }
-  sql2.placeholder = placeholder2;
+  sql22.placeholder = placeholder2;
   function param2(value, encoder) {
     return new Param(value, encoder);
   }
-  sql2.param = param2;
+  sql22.param = param2;
 })(sql || (sql = {}));
 ((SQL2) => {
   class Aliased {
-    constructor(sql2, fieldAlias) {
-      this.sql = sql2;
+    constructor(sql22, fieldAlias) {
+      this.sql = sql22;
       this.fieldAlias = fieldAlias;
     }
     static [entityKind] = "SQL.Aliased";
@@ -45006,8 +45006,8 @@ var PgDialect = class {
       return "none";
     }
   }
-  sqlToQuery(sql2, invokeSource) {
-    return sql2.toQuery({
+  sqlToQuery(sql22, invokeSource) {
+    return sql22.toQuery({
       casing: this.casing,
       escapeName: this.escapeName,
       escapeParam: this.escapeParam,
@@ -47366,10 +47366,10 @@ var PgRelationalQuery = class extends QueryPromise {
 
 // ../../node_modules/.pnpm/drizzle-orm@0.45.1_@types+pg@8.18.0_pg@8.20.0/node_modules/drizzle-orm/pg-core/query-builders/raw.js
 var PgRaw = class extends QueryPromise {
-  constructor(execute, sql2, query, mapBatchResult) {
+  constructor(execute, sql3, query, mapBatchResult) {
     super();
     this.execute = execute;
-    this.sql = sql2;
+    this.sql = sql3;
     this.query = query;
     this.mapBatchResult = mapBatchResult;
   }
@@ -47689,8 +47689,8 @@ var NoopCache = class extends Cache {
   async onMutate(_params) {
   }
 };
-async function hashQuery(sql2, params) {
-  const dataToHash = `${sql2}-${JSON.stringify(params)}`;
+async function hashQuery(sql3, params) {
+  const dataToHash = `${sql3}-${JSON.stringify(params)}`;
   const encoder = new TextEncoder();
   const data = encoder.encode(dataToHash);
   const hashBuffer = await crypto.subtle.digest("SHA-256", data);
@@ -47823,8 +47823,8 @@ var PgSession = class {
     ).all();
   }
   /** @internal */
-  async count(sql2, token) {
-    const res = await this.execute(sql2, token);
+  async count(sql22, token) {
+    const res = await this.execute(sql22, token);
     return Number(
       res[0]["count"]
     );
@@ -48046,8 +48046,8 @@ var NodePgSession = class _NodePgSession extends PgSession {
       if (isPool) session.client.release();
     }
   }
-  async count(sql2) {
-    const res = await this.execute(sql2);
+  async count(sql22) {
+    const res = await this.execute(sql22);
     return Number(
       res["rows"][0]["count"]
     );
@@ -61323,90 +61323,90 @@ var C_ORIG = [
   1668446532,
   1869963892
 ];
-function _encipher(lr, off, P, S) {
+function _encipher(lr, off, P2, S) {
   var n, l = lr[off], r = lr[off + 1];
-  l ^= P[0];
+  l ^= P2[0];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[1];
+  r ^= n ^ P2[1];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[2];
+  l ^= n ^ P2[2];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[3];
+  r ^= n ^ P2[3];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[4];
+  l ^= n ^ P2[4];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[5];
+  r ^= n ^ P2[5];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[6];
+  l ^= n ^ P2[6];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[7];
+  r ^= n ^ P2[7];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[8];
+  l ^= n ^ P2[8];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[9];
+  r ^= n ^ P2[9];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[10];
+  l ^= n ^ P2[10];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[11];
+  r ^= n ^ P2[11];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[12];
+  l ^= n ^ P2[12];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[13];
+  r ^= n ^ P2[13];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[14];
+  l ^= n ^ P2[14];
   n = S[l >>> 24];
   n += S[256 | l >> 16 & 255];
   n ^= S[512 | l >> 8 & 255];
   n += S[768 | l & 255];
-  r ^= n ^ P[15];
+  r ^= n ^ P2[15];
   n = S[r >>> 24];
   n += S[256 | r >> 16 & 255];
   n ^= S[512 | r >> 8 & 255];
   n += S[768 | r & 255];
-  l ^= n ^ P[16];
-  lr[off] = r ^ P[BLOWFISH_NUM_ROUNDS + 1];
+  l ^= n ^ P2[16];
+  lr[off] = r ^ P2[BLOWFISH_NUM_ROUNDS + 1];
   lr[off + 1] = l;
   return lr;
 }
@@ -61415,24 +61415,24 @@ function _streamtoword(data, offp) {
     word = word << 8 | data[offp] & 255, offp = (offp + 1) % data.length;
   return { key: word, offp };
 }
-function _key(key, P, S) {
-  var offset = 0, lr = [0, 0], plen = P.length, slen = S.length, sw;
+function _key(key, P2, S) {
+  var offset = 0, lr = [0, 0], plen = P2.length, slen = S.length, sw;
   for (var i = 0; i < plen; i++)
-    sw = _streamtoword(key, offset), offset = sw.offp, P[i] = P[i] ^ sw.key;
+    sw = _streamtoword(key, offset), offset = sw.offp, P2[i] = P2[i] ^ sw.key;
   for (i = 0; i < plen; i += 2)
-    lr = _encipher(lr, 0, P, S), P[i] = lr[0], P[i + 1] = lr[1];
+    lr = _encipher(lr, 0, P2, S), P2[i] = lr[0], P2[i + 1] = lr[1];
   for (i = 0; i < slen; i += 2)
-    lr = _encipher(lr, 0, P, S), S[i] = lr[0], S[i + 1] = lr[1];
+    lr = _encipher(lr, 0, P2, S), S[i] = lr[0], S[i + 1] = lr[1];
 }
-function _ekskey(data, key, P, S) {
-  var offp = 0, lr = [0, 0], plen = P.length, slen = S.length, sw;
+function _ekskey(data, key, P2, S) {
+  var offp = 0, lr = [0, 0], plen = P2.length, slen = S.length, sw;
   for (var i = 0; i < plen; i++)
-    sw = _streamtoword(key, offp), offp = sw.offp, P[i] = P[i] ^ sw.key;
+    sw = _streamtoword(key, offp), offp = sw.offp, P2[i] = P2[i] ^ sw.key;
   offp = 0;
   for (i = 0; i < plen; i += 2)
-    sw = _streamtoword(data, offp), offp = sw.offp, lr[0] ^= sw.key, sw = _streamtoword(data, offp), offp = sw.offp, lr[1] ^= sw.key, lr = _encipher(lr, 0, P, S), P[i] = lr[0], P[i + 1] = lr[1];
+    sw = _streamtoword(data, offp), offp = sw.offp, lr[0] ^= sw.key, sw = _streamtoword(data, offp), offp = sw.offp, lr[1] ^= sw.key, lr = _encipher(lr, 0, P2, S), P2[i] = lr[0], P2[i + 1] = lr[1];
   for (i = 0; i < slen; i += 2)
-    sw = _streamtoword(data, offp), offp = sw.offp, lr[0] ^= sw.key, sw = _streamtoword(data, offp), offp = sw.offp, lr[1] ^= sw.key, lr = _encipher(lr, 0, P, S), S[i] = lr[0], S[i + 1] = lr[1];
+    sw = _streamtoword(data, offp), offp = sw.offp, lr[0] ^= sw.key, sw = _streamtoword(data, offp), offp = sw.offp, lr[1] ^= sw.key, lr = _encipher(lr, 0, P2, S), S[i] = lr[0], S[i + 1] = lr[1];
 }
 function _crypt(b, salt, rounds, callback, progressCallback) {
   var cdata = C_ORIG.slice(), clen = cdata.length, err;
@@ -61453,28 +61453,28 @@ function _crypt(b, salt, rounds, callback, progressCallback) {
     } else throw err;
   }
   rounds = 1 << rounds >>> 0;
-  var P, S, i = 0, j;
+  var P2, S, i = 0, j;
   if (typeof Int32Array === "function") {
-    P = new Int32Array(P_ORIG);
+    P2 = new Int32Array(P_ORIG);
     S = new Int32Array(S_ORIG);
   } else {
-    P = P_ORIG.slice();
+    P2 = P_ORIG.slice();
     S = S_ORIG.slice();
   }
-  _ekskey(salt, b, P, S);
+  _ekskey(salt, b, P2, S);
   function next() {
     if (progressCallback) progressCallback(i / rounds);
     if (i < rounds) {
       var start = Date.now();
       for (; i < rounds; ) {
         i = i + 1;
-        _key(b, P, S);
-        _key(salt, P, S);
+        _key(b, P2, S);
+        _key(salt, P2, S);
         if (Date.now() - start > MAX_EXECUTION_TIME) break;
       }
     } else {
       for (i = 0; i < 64; i++)
-        for (j = 0; j < clen >> 1; j++) _encipher(cdata, j << 1, P, S);
+        for (j = 0; j < clen >> 1; j++) _encipher(cdata, j << 1, P2, S);
       var ret = [];
       for (i = 0; i < clen; i++)
         ret.push((cdata[i] >> 24 & 255) >>> 0), ret.push((cdata[i] >> 16 & 255) >>> 0), ret.push((cdata[i] >> 8 & 255) >>> 0), ret.push((cdata[i] & 255) >>> 0);
@@ -62662,20 +62662,506 @@ router11.delete("/documents/:id", authenticateToken, async (req, res) => {
 });
 var documents_default = router11;
 
-// src/routes/index.ts
+// src/routes/ocr.ts
+var import_express12 = __toESM(require_express2(), 1);
+
+// src/lib/ocr.ts
+import Tesseract from "tesseract.js";
+import sharp from "sharp";
+async function downloadImage(url2) {
+  const res = await fetch(url2);
+  if (!res.ok) throw new Error(`Download failed: ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+async function preprocessImage(buf) {
+  try {
+    const meta = await sharp(buf).metadata();
+    let pipe2 = sharp(buf);
+    if (meta.width && meta.width < 1200) {
+      pipe2 = pipe2.resize({ width: 1500, fit: "inside", withoutEnlargement: false });
+    }
+    return await pipe2.grayscale().normalize().sharpen({ sigma: 1.5 }).png().toBuffer();
+  } catch {
+    console.warn("[OCR] sharp preprocessing failed, using original");
+    return buf;
+  }
+}
+var P = {
+  icd: /\b([A-Z]\d{2}(?:\.\d{1,4})?)\b/gi,
+  dateFromAr: /(?:من تاريخ|بتاريخ|اعتبارا من|اعتباراً من)\s*[:.]?\s*(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/,
+  dateToAr: /(?:إلى تاريخ|حتى تاريخ|لغاية|الى)\s*[:.]?\s*(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/,
+  durationAr: /(\d+)\s*(?:يوم|أيام|ايام)/,
+  durationEn: /(\d+)\s*(?:days?|working\s*days?)/i,
+  doctorAr: /(?:الطبيب المعالج|الدكتور|الدكتوره|د\.)\s*[:.]?\s*([^\n\d]{3,40})/,
+  doctorEn: /(?:Dr\.?|Doctor|Physician)\s*[:.]?\s*([A-Za-z\s.]{3,40})/i,
+  facilityAr: /(?:مستشفى|مركز|عيادة)\s*([^\n]{3,50})/,
+  facilityEn: /(?:Hospital|Clinic|Medical\s+Center)\s*[:.]?\s*([A-Za-z\s.]{3,50})/i,
+  patientAr: /(?:اسم المريض|المريض|السيد|السيدة)\s*[:.]?\s*([^\n\d]{3,40})/,
+  patientEn: /(?:Patient\s+Name|Patient|Name)\s*[:.]?\s*([A-Za-z\s.]{3,40})/i,
+  diagnosisAr: /(?:التشخيص|تشخيص|الحالة المرضية)\s*[:.]?\s*([^\n]{3,100})/,
+  diagnosisEn: /(?:Diagnosis|Medical\s+Condition|Assessment)\s*[:.]?\s*([^\n]{3,100})/i,
+  hospitalAr: /(?:تنويم|إدخال|دخول|أقام في المستشفى)/,
+  hospitalEn: /(?:hospitali[zs](?:ed|ation)|admitted|inpatient)/i,
+  stampKw: /(?:ختم|طابع|stamp|seal|وزارة الصحة|نقابة الأطباء|Ministry of Health)/i,
+  sigKw: /(?:توقيع|التوقيع|signature|signed)/i
+};
+function toIso(d, m, y) {
+  return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+}
+function parseText(raw) {
+  const t = raw.replace(/\s+/g, " ").trim();
+  const fc = {};
+  const icdMatches = t.match(P.icd)?.filter((c) => "ABCDEFGHJKLMNOPQRSTUVWXYZ".includes(c[0].toUpperCase()));
+  const icdCode = icdMatches?.[0]?.toUpperCase() ?? null;
+  if (icdCode) fc.icdCode = 0.85;
+  let startDate = null;
+  let endDate = null;
+  const fromAr = t.match(P.dateFromAr);
+  const toAr = t.match(P.dateToAr);
+  if (fromAr) {
+    startDate = toIso(fromAr[1], fromAr[2], fromAr[3]);
+    fc.startDate = 0.9;
+  }
+  if (toAr) {
+    endDate = toIso(toAr[1], toAr[2], toAr[3]);
+    fc.endDate = 0.9;
+  }
+  if (!startDate || !endDate) {
+    const all = [];
+    const re = /(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/g;
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      const d = toIso(m[1], m[2], m[3]);
+      if (!all.includes(d)) all.push(d);
+    }
+    all.sort();
+    if (all.length >= 2) {
+      startDate = startDate ?? all[0];
+      endDate = endDate ?? all[all.length - 1];
+      fc.startDate = fc.startDate ?? 0.6;
+      fc.endDate = fc.endDate ?? 0.6;
+    } else if (all.length === 1 && !startDate) {
+      startDate = all[0];
+      fc.startDate = 0.5;
+    }
+  }
+  let durationDays = null;
+  const durAr = t.match(P.durationAr);
+  const durEn = t.match(P.durationEn);
+  if (durAr) {
+    durationDays = parseInt(durAr[1]);
+    fc.durationDays = 0.85;
+  } else if (durEn) {
+    durationDays = parseInt(durEn[1]);
+    fc.durationDays = 0.85;
+  } else if (startDate && endDate) {
+    const diff = Math.ceil((new Date(endDate).getTime() - new Date(startDate).getTime()) / 864e5) + 1;
+    if (diff > 0 && diff < 365) {
+      durationDays = diff;
+      fc.durationDays = 0.7;
+    }
+  }
+  const docAr = t.match(P.doctorAr);
+  const docEn = t.match(P.doctorEn);
+  const doctorName = docAr?.[1]?.trim() ?? docEn?.[1]?.trim() ?? null;
+  if (doctorName) fc.doctorName = 0.75;
+  const facAr = t.match(P.facilityAr);
+  const facEn = t.match(P.facilityEn);
+  const facilityName = facAr?.[0]?.trim() ?? facEn?.[0]?.trim() ?? null;
+  if (facilityName) fc.facilityName = 0.75;
+  const patAr = t.match(P.patientAr);
+  const patEn = t.match(P.patientEn);
+  const patientName = patAr?.[1]?.trim() ?? patEn?.[1]?.trim() ?? null;
+  if (patientName) fc.patientName = 0.7;
+  const diagAr = t.match(P.diagnosisAr);
+  const diagEn = t.match(P.diagnosisEn);
+  const diagnosis = diagAr?.[1]?.trim() ?? diagEn?.[1]?.trim() ?? null;
+  if (diagnosis) fc.diagnosis = 0.7;
+  const isHospitalized = P.hospitalAr.test(t) || P.hospitalEn.test(t);
+  const stampDetected = P.stampKw.test(t);
+  const signatureDetected = P.sigKw.test(t);
+  return {
+    fields: { doctorName, facilityName, patientName, diagnosis, icdCode, startDate, endDate, durationDays, isHospitalized, stampDetected, signatureDetected },
+    fieldConfidences: fc
+  };
+}
+var ocrBusy = false;
+async function extractFromDocument(imageUrl) {
+  if (ocrBusy) throw new Error("OCR is busy. Try again shortly.");
+  ocrBusy = true;
+  const t0 = Date.now();
+  try {
+    console.log("[OCR] Downloading:", imageUrl);
+    const raw = await downloadImage(imageUrl);
+    console.log("[OCR] Downloaded:", raw.length, "bytes");
+    const processed = await preprocessImage(raw);
+    console.log("[OCR] Preprocessed:", processed.length, "bytes");
+    console.log("[OCR] Running Tesseract (ara+eng)...");
+    const worker = await Tesseract.createWorker("ara+eng");
+    const { data } = await worker.recognize(processed);
+    await worker.terminate();
+    console.log("[OCR] Done. Confidence:", data.confidence, "Text:", data.text.length, "chars");
+    const parsed = parseText(data.text);
+    const arChars = (data.text.match(/[\u0600-\u06FF]/g) || []).length;
+    const enChars = (data.text.match(/[a-zA-Z]/g) || []).length;
+    return {
+      rawText: data.text,
+      confidence: data.confidence,
+      language: arChars > enChars ? "ar" : "en",
+      ...parsed,
+      processingTimeMs: Date.now() - t0
+    };
+  } finally {
+    ocrBusy = false;
+  }
+}
+
+// src/lib/ai.ts
+var ICD_DAYS = {
+  J00: [1, 5],
+  J01: [2, 7],
+  J02: [1, 5],
+  J03: [2, 7],
+  J06: [1, 5],
+  J09: [5, 14],
+  J10: [5, 14],
+  J11: [3, 10],
+  J18: [7, 21],
+  J20: [3, 10],
+  K29: [1, 5],
+  K52: [1, 5],
+  K59: [1, 3],
+  M54: [3, 14],
+  M79: [1, 7],
+  R50: [1, 5],
+  R51: [1, 3],
+  S93: [3, 14],
+  T14: [3, 21],
+  Z34: [1, 90]
+};
+var MAX_DAYS_GP = 3;
+var MAX_DAYS_SPEC = 7;
+var MAX_ANNUAL = 14;
+var DEADLINE_H = 48;
+var MAX_QUARTER = 4;
+function pct(p, m) {
+  return m > 0 ? Math.round(p / m * 100) : 0;
+}
+function scoreCompliance(d) {
+  const b = [];
+  const dur = d.leave.totalDays;
+  const rank = d.doctor?.rank ?? "UNKNOWN";
+  const isGP = rank === "GENERAL_PRACTITIONER" || rank === "GP";
+  const maxD = isGP ? MAX_DAYS_GP : rank === "SPECIALIST" ? MAX_DAYS_SPEC : 30;
+  const durOk = dur <= maxD;
+  b.push({ rule: "DURATION_LIMIT", description: `Duration ${dur}d within ${maxD}d limit (${rank})`, descriptionAr: `\u0627\u0644\u0645\u062F\u0629 ${dur} \u064A\u0648\u0645 \u0636\u0645\u0646 \u0627\u0644\u062D\u062F ${maxD} \u064A\u0648\u0645`, points: durOk ? 15 : 0, maxPoints: 15, status: durOk ? "pass" : "fail" });
+  const proj = d.history.totalDaysThisYear + dur;
+  const balOk = proj <= MAX_ANNUAL;
+  b.push({ rule: "ANNUAL_BALANCE", description: `Projected ${proj}d / ${MAX_ANNUAL}d annual`, descriptionAr: `${proj} \u064A\u0648\u0645 \u0645\u0646 ${MAX_ANNUAL} \u0633\u0646\u0648\u064A`, points: balOk ? 15 : proj <= MAX_ANNUAL + 3 ? 7 : 0, maxPoints: 15, status: balOk ? "pass" : proj <= MAX_ANNUAL + 3 ? "warn" : "fail" });
+  let timely = true;
+  if (d.leave.createdAt && d.leave.fromDate) {
+    const h = (new Date(d.leave.createdAt).getTime() - new Date(d.leave.fromDate).getTime()) / 36e5;
+    timely = h <= DEADLINE_H;
+  }
+  b.push({ rule: "SUBMISSION_TIMING", description: `Within ${DEADLINE_H}h deadline`, descriptionAr: `\u062E\u0644\u0627\u0644 ${DEADLINE_H} \u0633\u0627\u0639\u0629`, points: timely ? 10 : 0, maxPoints: 10, status: timely ? "pass" : "fail" });
+  const docOk = !d.doctor?.isBlocked;
+  b.push({ rule: "DOCTOR_STATUS", description: "Doctor not blacklisted", descriptionAr: "\u0627\u0644\u0637\u0628\u064A\u0628 \u063A\u064A\u0631 \u0645\u062D\u0638\u0648\u0631", points: docOk ? 15 : 0, maxPoints: 15, status: docOk ? "pass" : "fail" });
+  const hasIcd = !!d.leave.icdCode;
+  b.push({ rule: "ICD_CODE", description: "ICD-10 code provided", descriptionAr: "\u0631\u0645\u0632 ICD-10 \u0645\u064F\u0642\u062F\u0645", points: hasIcd ? 10 : 0, maxPoints: 10, status: hasIcd ? "pass" : "fail" });
+  let overlap = false;
+  const ls = new Date(d.leave.fromDate).getTime();
+  const le = new Date(d.leave.toDate).getTime();
+  for (const p of d.history.previousLeaves) {
+    if (p.status === "REJECTED") continue;
+    if (ls <= new Date(p.toDate).getTime() && le >= new Date(p.fromDate).getTime()) {
+      overlap = true;
+      break;
+    }
+  }
+  b.push({ rule: "NO_OVERLAP", description: "No overlap with existing leaves", descriptionAr: "\u0644\u0627 \u062A\u062F\u0627\u062E\u0644 \u0645\u0639 \u0625\u062C\u0627\u0632\u0627\u062A \u0633\u0627\u0628\u0642\u0629", points: overlap ? 0 : 15, maxPoints: 15, status: overlap ? "fail" : "pass" });
+  const qOk = d.history.leavesLast90Days < MAX_QUARTER;
+  b.push({ rule: "QUARTERLY_FREQ", description: `${d.history.leavesLast90Days} in 90d (max ${MAX_QUARTER})`, descriptionAr: `${d.history.leavesLast90Days} \u0641\u064A 90 \u064A\u0648\u0645`, points: qOk ? 10 : 5, maxPoints: 10, status: qOk ? "pass" : "warn" });
+  const hasDiag = !!d.leave.diagnosis;
+  b.push({ rule: "DIAGNOSIS", description: "Diagnosis provided", descriptionAr: "\u0627\u0644\u062A\u0634\u062E\u064A\u0635 \u0645\u064F\u0642\u062F\u0645", points: hasDiag ? 10 : 3, maxPoints: 10, status: hasDiag ? "pass" : "warn" });
+  const pts = b.reduce((s, r) => s + r.points, 0);
+  const mx = b.reduce((s, r) => s + r.maxPoints, 0);
+  return { score: pct(pts, mx), breakdown: b };
+}
+function scoreJustifiability(d) {
+  const b = [];
+  let durMatch = true;
+  if (d.leave.icdCode) {
+    const prefix = d.leave.icdCode.replace(/\..+$/, "");
+    const range = ICD_DAYS[prefix];
+    if (range) durMatch = d.leave.totalDays >= range[0] && d.leave.totalDays <= range[1];
+  }
+  b.push({ rule: "DURATION_VS_DIAG", description: "Duration matches diagnosis", descriptionAr: "\u0627\u0644\u0645\u062F\u0629 \u062A\u062A\u0646\u0627\u0633\u0628 \u0645\u0639 \u0627\u0644\u062A\u0634\u062E\u064A\u0635", points: durMatch ? 30 : 10, maxPoints: 30, status: durMatch ? "pass" : "warn" });
+  let specOk = true;
+  if (d.doctor && d.leave.icdCode) {
+    const isGP = d.doctor.rank === "GENERAL_PRACTITIONER" || d.doctor.rank === "GP";
+    if (isGP && "STCIGO".includes(d.leave.icdCode[0]) && d.leave.totalDays > 3) specOk = false;
+  }
+  b.push({ rule: "DOCTOR_SPEC", description: "Doctor specialization appropriate", descriptionAr: "\u062A\u062E\u0635\u0635 \u0627\u0644\u0637\u0628\u064A\u0628 \u0645\u0646\u0627\u0633\u0628", points: specOk ? 25 : 10, maxPoints: 25, status: specOk ? "pass" : "warn" });
+  let hospOk = true;
+  if (d.leave.isHospitalized && d.leave.totalDays < 2) hospOk = false;
+  if (!d.leave.isHospitalized && d.leave.totalDays > 14) hospOk = false;
+  b.push({ rule: "HOSP_CONSISTENCY", description: "Hospitalization consistent", descriptionAr: "\u0627\u0644\u062A\u0646\u0648\u064A\u0645 \u0645\u062A\u0633\u0642 \u0645\u0639 \u0627\u0644\u0645\u062F\u0629", points: hospOk ? 25 : 10, maxPoints: 25, status: hospOk ? "pass" : "warn" });
+  const hasNarr = !!d.leave.employeeComment && d.leave.employeeComment.length > 20;
+  b.push({ rule: "NARRATIVE", description: "Medical context provided", descriptionAr: "\u0633\u064A\u0627\u0642 \u0637\u0628\u064A \u0643\u0627\u0641\u064D", points: hasNarr ? 20 : 10, maxPoints: 20, status: hasNarr ? "pass" : "warn" });
+  const pts = b.reduce((s, r) => s + r.points, 0);
+  const mx = b.reduce((s, r) => s + r.maxPoints, 0);
+  return { score: pct(pts, mx), breakdown: b };
+}
+function scoreRisk(d) {
+  const b = [];
+  let risk = 0;
+  const f = d.history.totalLeavesThisYear;
+  const fR = f >= 6 ? 20 : f >= 4 ? 15 : f >= 3 ? 8 : 0;
+  risk += fR;
+  b.push({ rule: "FREQUENCY", description: `${f} leaves this year`, descriptionAr: `${f} \u0625\u062C\u0627\u0632\u0627\u062A \u0647\u0630\u0627 \u0627\u0644\u0639\u0627\u0645`, points: fR, maxPoints: 20, status: fR >= 15 ? "fail" : fR >= 8 ? "warn" : "pass" });
+  const sd = new Date(d.leave.fromDate).getDay();
+  const ed = new Date(d.leave.toDate).getDay();
+  const wkAdj = sd === 0 || sd === 6 || ed === 4 || ed === 5;
+  const wR = wkAdj ? 10 : 0;
+  risk += wR;
+  b.push({ rule: "WEEKEND", description: wkAdj ? "Adjacent to weekend" : "Not near weekend", descriptionAr: wkAdj ? "\u0645\u0644\u0627\u0635\u0642\u0629 \u0644\u0639\u0637\u0644\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639" : "\u063A\u064A\u0631 \u0645\u0644\u0627\u0635\u0642\u0629 \u0644\u0644\u0639\u0637\u0644\u0629", points: wR, maxPoints: 15, status: wR > 0 ? "warn" : "pass" });
+  let facR = 0;
+  if (d.facility) {
+    if (d.facility.isBlocked) facR = 20;
+    else if (d.facility.totalLeaves > 0) {
+      const rate = d.facility.flaggedLeaves / d.facility.totalLeaves;
+      facR = rate > 0.3 ? 15 : rate > 0.15 ? 8 : 0;
+    }
+  }
+  risk += facR;
+  b.push({ rule: "FACILITY_TRUST", description: d.facility ? d.facility.isBlocked ? "BLOCKED facility" : `Flag rate: ${d.facility.totalLeaves > 0 ? Math.round(d.facility.flaggedLeaves / d.facility.totalLeaves * 100) : 0}%` : "No facility", descriptionAr: d.facility ? d.facility.isBlocked ? "\u0645\u0646\u0634\u0623\u0629 \u0645\u062D\u0638\u0648\u0631\u0629" : "\u0645\u0646\u0634\u0623\u0629 \u0646\u0634\u0637\u0629" : "\u0644\u0627 \u0645\u0646\u0634\u0623\u0629", points: facR, maxPoints: 20, status: facR >= 15 ? "fail" : facR >= 8 ? "warn" : "pass" });
+  let docR = 0;
+  if (d.doctor) {
+    if (d.doctor.isBlocked) docR = 20;
+    else if (d.doctor.totalLeaves > 0) {
+      const rate = d.doctor.flaggedLeaves / d.doctor.totalLeaves;
+      docR = rate > 0.3 ? 15 : rate > 0.15 ? 8 : 0;
+    }
+  }
+  risk += docR;
+  b.push({ rule: "DOCTOR_TRUST", description: d.doctor ? d.doctor.isBlocked ? "BLOCKED doctor" : `Flag rate: ${d.doctor.totalLeaves > 0 ? Math.round(d.doctor.flaggedLeaves / d.doctor.totalLeaves * 100) : 0}%` : "No doctor", descriptionAr: d.doctor ? d.doctor.isBlocked ? "\u0637\u0628\u064A\u0628 \u0645\u062D\u0638\u0648\u0631" : "\u0637\u0628\u064A\u0628 \u0646\u0634\u0637" : "\u0644\u0627 \u0637\u0628\u064A\u0628", points: docR, maxPoints: 20, status: docR >= 15 ? "fail" : docR >= 8 ? "warn" : "pass" });
+  const usedPct = d.history.totalDaysThisYear / MAX_ANNUAL * 100;
+  const balR = usedPct >= 90 ? 15 : usedPct >= 70 ? 8 : 0;
+  risk += balR;
+  b.push({ rule: "BALANCE", description: `${Math.round(usedPct)}% balance used`, descriptionAr: `${Math.round(usedPct)}% \u0645\u0646 \u0627\u0644\u0631\u0635\u064A\u062F \u0645\u0633\u062A\u062E\u062F\u0645`, points: balR, maxPoints: 15, status: balR >= 15 ? "fail" : balR >= 8 ? "warn" : "pass" });
+  const sorted = [...d.history.previousLeaves].filter((p) => p.status !== "REJECTED").sort((a, bb) => new Date(bb.toDate).getTime() - new Date(a.toDate).getTime());
+  let proxR = 0;
+  if (sorted.length > 0) {
+    const gap = Math.ceil((new Date(d.leave.fromDate).getTime() - new Date(sorted[0].toDate).getTime()) / 864e5);
+    if (gap >= 0 && gap < 3) proxR = 15;
+    else if (gap < 7) proxR = 5;
+  }
+  risk += proxR;
+  b.push({ rule: "PROXIMITY", description: "Gap to previous leave", descriptionAr: "\u0627\u0644\u0641\u062C\u0648\u0629 \u0645\u0639 \u0627\u0644\u0625\u062C\u0627\u0632\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629", points: proxR, maxPoints: 15, status: proxR >= 15 ? "fail" : proxR >= 5 ? "warn" : "pass" });
+  return { score: Math.min(risk, 100), breakdown: b };
+}
+function scoreDocumentation(d) {
+  const b = [];
+  b.push({ rule: "DOC_UPLOADED", description: `${d.docs.count} document(s)`, descriptionAr: `${d.docs.count} \u0645\u0633\u062A\u0646\u062F(\u0627\u062A)`, points: d.docs.count > 0 ? 30 : 0, maxPoints: 30, status: d.docs.count > 0 ? "pass" : "fail" });
+  const conf = d.docs.ocrConfidence;
+  const readPts = d.docs.count === 0 ? 0 : conf >= 70 ? 20 : conf >= 50 ? 15 : conf >= 30 ? 8 : 5;
+  b.push({ rule: "READABILITY", description: `OCR confidence: ${conf.toFixed(0)}%`, descriptionAr: `\u062F\u0642\u0629 \u0627\u0644\u0642\u0631\u0627\u0621\u0629: ${conf.toFixed(0)}%`, points: readPts, maxPoints: 20, status: readPts >= 15 ? "pass" : readPts >= 8 ? "warn" : "fail" });
+  b.push({ rule: "STAMP", description: d.docs.stampDetected ? "Stamp detected" : "No stamp detected", descriptionAr: d.docs.stampDetected ? "\u062A\u0645 \u0627\u0644\u0643\u0634\u0641 \u0639\u0646 \u062E\u062A\u0645" : "\u0644\u0645 \u064A\u064F\u0643\u0634\u0641 \u0639\u0646 \u062E\u062A\u0645", points: d.docs.stampDetected ? 25 : 5, maxPoints: 25, status: d.docs.stampDetected ? "pass" : "warn" });
+  b.push({ rule: "SIGNATURE", description: d.docs.signatureDetected ? "Signature detected" : "No signature", descriptionAr: d.docs.signatureDetected ? "\u062A\u0648\u0642\u064A\u0639 \u0645\u0648\u062C\u0648\u062F" : "\u0644\u0627 \u062A\u0648\u0642\u064A\u0639", points: d.docs.signatureDetected ? 25 : 5, maxPoints: 25, status: d.docs.signatureDetected ? "pass" : "warn" });
+  const pts = b.reduce((s, r) => s + r.points, 0);
+  const mx = b.reduce((s, r) => s + r.maxPoints, 0);
+  return { score: pct(pts, mx), breakdown: b };
+}
+function analyzeLeave(input) {
+  const comp = scoreCompliance(input);
+  const just = scoreJustifiability(input);
+  const risk = scoreRisk(input);
+  const docs = scoreDocumentation(input);
+  const overall = Math.round((comp.score + just.score + (100 - risk.score) + docs.score) / 4);
+  const overallRisk = risk.score >= 70 ? "CRITICAL" : risk.score >= 50 ? "HIGH" : risk.score >= 25 ? "MEDIUM" : "LOW";
+  const flags = [];
+  const flagsAr = [];
+  const recommendations = [];
+  const recommendationsAr = [];
+  for (const r of [...comp.breakdown, ...just.breakdown, ...docs.breakdown]) {
+    if (r.status === "fail") {
+      flags.push(`FAIL: ${r.description}`);
+      flagsAr.push(`\u0641\u0634\u0644: ${r.descriptionAr}`);
+    }
+  }
+  for (const r of risk.breakdown) {
+    if (r.status === "fail") {
+      flags.push(`HIGH RISK: ${r.description}`);
+      flagsAr.push(`\u062E\u0637\u0631 \u0639\u0627\u0644\u064D: ${r.descriptionAr}`);
+    } else if (r.status === "warn") {
+      flags.push(`WARNING: ${r.description}`);
+      flagsAr.push(`\u062A\u062D\u0630\u064A\u0631: ${r.descriptionAr}`);
+    }
+  }
+  if (risk.score >= 50) {
+    recommendations.push("Consider requesting a medical examination");
+    recommendationsAr.push("\u064A\u064F\u0646\u0635\u062D \u0628\u0637\u0644\u0628 \u0641\u062D\u0635 \u0637\u0628\u064A");
+  }
+  if (comp.score < 60) {
+    recommendations.push("Multiple compliance issues detected \u2014 review carefully");
+    recommendationsAr.push("\u062A\u0645 \u0627\u0644\u0643\u0634\u0641 \u0639\u0646 \u0645\u0634\u0627\u0643\u0644 \u0627\u0645\u062A\u062B\u0627\u0644 \u0645\u062A\u0639\u062F\u062F\u0629 \u2014 \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0628\u0639\u0646\u0627\u064A\u0629");
+  }
+  if (docs.score < 50) {
+    recommendations.push("Request additional documentation from employee");
+    recommendationsAr.push("\u0627\u0637\u0644\u0628 \u0645\u0633\u062A\u0646\u062F\u0627\u062A \u0625\u0636\u0627\u0641\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0648\u0638\u0641");
+  }
+  if (flags.length === 0) {
+    recommendations.push("Leave appears compliant \u2014 standard review recommended");
+    recommendationsAr.push("\u0627\u0644\u0625\u062C\u0627\u0632\u0629 \u062A\u0628\u062F\u0648 \u0645\u062A\u0648\u0627\u0641\u0642\u0629 \u2014 \u0645\u0631\u0627\u062C\u0639\u0629 \u0639\u0627\u062F\u064A\u0629 \u0645\u064F\u0648\u0635\u0649 \u0628\u0647\u0627");
+  }
+  return {
+    complianceScore: comp.score,
+    complianceBreakdown: comp.breakdown,
+    justifiabilityScore: just.score,
+    justifiabilityBreakdown: just.breakdown,
+    riskScore: risk.score,
+    riskBreakdown: risk.breakdown,
+    documentationScore: docs.score,
+    documentationBreakdown: docs.breakdown,
+    overallScore: overall,
+    overallRisk,
+    flags,
+    flagsAr,
+    recommendations,
+    recommendationsAr,
+    analyzedAt: (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+
+// src/routes/ocr.ts
 var router12 = (0, import_express12.Router)();
-router12.use(health_default);
-router12.use(auth_default);
-router12.use(employees_default);
-router12.use(leaves_default);
-router12.use(facilities_default);
-router12.use(doctors_default);
-router12.use(circulars_default);
-router12.use(penalties_default);
-router12.use(notifications_default);
-router12.use(reports_default);
-router12.use(documents_default);
-var routes_default = router12;
+router12.post("/ocr/extract", authenticateToken, async (req, res) => {
+  try {
+    const { imageUrl, documentId } = req.body;
+    if (!imageUrl) {
+      res.status(400).json({ success: false, message: "imageUrl is required" });
+      return;
+    }
+    const result = await extractFromDocument(imageUrl);
+    if (documentId) {
+      await db.update(uploadedDocumentsTable).set({
+        extractedText: result.rawText,
+        aiConfidence: result.confidence,
+        hasStamp: result.fields.stampDetected,
+        hasDoctorSignature: result.fields.signatureDetected
+      }).where(eq(uploadedDocumentsTable.id, documentId));
+    }
+    res.json({ success: true, data: result });
+  } catch (error40) {
+    console.error("[OCR] Error:", error40);
+    res.status(500).json({ success: false, message: error40.message || "OCR processing failed" });
+  }
+});
+router12.post("/ai/analyze", authenticateToken, async (req, res) => {
+  try {
+    const { leaveId } = req.body;
+    if (!leaveId) {
+      res.status(400).json({ success: false, message: "leaveId is required" });
+      return;
+    }
+    const [leave] = await db.select().from(sickLeavesTable).where(eq(sickLeavesTable.id, leaveId));
+    if (!leave) {
+      res.status(404).json({ success: false, message: "Leave not found" });
+      return;
+    }
+    let doctorInfo = null;
+    if (leave.doctorId) {
+      const [doc] = await db.select().from(externalDoctorsTable).where(eq(externalDoctorsTable.id, leave.doctorId));
+      if (doc) {
+        const [leavesCount] = await db.select({ c: count() }).from(sickLeavesTable).where(eq(sickLeavesTable.doctorId, doc.id));
+        doctorInfo = {
+          rank: doc.rank,
+          isBlocked: doc.isBlocked,
+          totalLeaves: leavesCount.c,
+          flaggedLeaves: 0
+        };
+      }
+    }
+    let facilityInfo = null;
+    if (leave.facilityId) {
+      const [fac] = await db.select().from(medicalFacilitiesTable).where(eq(medicalFacilitiesTable.id, leave.facilityId));
+      if (fac) {
+        const [leavesCount] = await db.select({ c: count() }).from(sickLeavesTable).where(eq(sickLeavesTable.facilityId, fac.id));
+        facilityInfo = {
+          name: fac.nameEn,
+          isBlocked: fac.isBlocked,
+          totalLeaves: leavesCount.c,
+          flaggedLeaves: 0
+        };
+      }
+    }
+    const yearStart = new Date((/* @__PURE__ */ new Date()).getFullYear(), 0, 1);
+    const ninetyDaysAgo = new Date(Date.now() - 90 * 864e5);
+    const yearLeaves = await db.select().from(sickLeavesTable).where(
+      and(eq(sickLeavesTable.employeeId, leave.employeeId), gte(sickLeavesTable.fromDate, yearStart))
+    );
+    const last90 = yearLeaves.filter((l) => new Date(l.fromDate) >= ninetyDaysAgo);
+    const prevLeaves = yearLeaves.filter((l) => l.id !== leaveId).map((l) => ({
+      fromDate: new Date(l.fromDate).toISOString(),
+      toDate: new Date(l.toDate).toISOString(),
+      status: l.status
+    }));
+    const totalDaysThisYear = yearLeaves.filter((l) => l.id !== leaveId && l.status !== "REJECTED").reduce((s, l) => s + l.totalDays, 0);
+    const docs = await db.select().from(uploadedDocumentsTable).where(eq(uploadedDocumentsTable.leaveId, leaveId));
+    const bestDoc = docs.sort((a, b) => (b.aiConfidence ?? 0) - (a.aiConfidence ?? 0))[0];
+    const input = {
+      leave: {
+        totalDays: leave.totalDays,
+        fromDate: leave.fromDate,
+        toDate: leave.toDate,
+        icdCode: leave.icdCode,
+        diagnosis: leave.diagnosis,
+        isHospitalized: leave.isHospitalized,
+        employeeComment: leave.employeeComment,
+        createdAt: leave.createdAt
+      },
+      doctor: doctorInfo,
+      facility: facilityInfo,
+      history: {
+        totalLeavesThisYear: yearLeaves.filter((l) => l.id !== leaveId).length,
+        totalDaysThisYear,
+        leavesLast90Days: last90.filter((l) => l.id !== leaveId).length,
+        previousLeaves: prevLeaves
+      },
+      docs: {
+        count: docs.length,
+        ocrConfidence: bestDoc?.aiConfidence ?? 0,
+        stampDetected: docs.some((d) => d.hasStamp),
+        signatureDetected: docs.some((d) => d.hasDoctorSignature)
+      }
+    };
+    const analysis = analyzeLeave(input);
+    await db.update(sickLeavesTable).set({
+      aiAnalysis: analysis
+    }).where(eq(sickLeavesTable.id, leaveId));
+    res.json({ success: true, data: analysis });
+  } catch (error40) {
+    console.error("[AI] Error:", error40);
+    res.status(500).json({ success: false, message: error40.message || "AI analysis failed" });
+  }
+});
+var ocr_default = router12;
+
+// src/routes/index.ts
+var router13 = (0, import_express13.Router)();
+router13.use(health_default);
+router13.use(auth_default);
+router13.use(employees_default);
+router13.use(leaves_default);
+router13.use(facilities_default);
+router13.use(doctors_default);
+router13.use(circulars_default);
+router13.use(penalties_default);
+router13.use(notifications_default);
+router13.use(reports_default);
+router13.use(documents_default);
+router13.use(ocr_default);
+var routes_default = router13;
 
 // src/lib/logger.ts
 var import_pino = __toESM(require_pino(), 1);
@@ -62696,7 +63182,7 @@ var logger = (0, import_pino.default)({
 });
 
 // src/app.ts
-var app = (0, import_express13.default)();
+var app = (0, import_express14.default)();
 app.use(
   (0, import_cors.default)({
     origin: true,
@@ -62724,8 +63210,8 @@ app.use(
     }
   })
 );
-app.use(import_express13.default.json({ limit: "10mb" }));
-app.use(import_express13.default.urlencoded({ extended: true, limit: "10mb" }));
+app.use(import_express14.default.json({ limit: "10mb" }));
+app.use(import_express14.default.urlencoded({ extended: true, limit: "10mb" }));
 app.use("/api", routes_default);
 var app_default = app;
 

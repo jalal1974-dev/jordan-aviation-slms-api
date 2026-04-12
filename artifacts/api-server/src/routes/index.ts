@@ -10,6 +10,7 @@ import penaltiesRouter from "./penalties";
 import notificationsRouter from "./notifications";
 import reportsRouter from "./reports";
 import documentsRouter from "./documents";
+import ocrRouter from "./ocr";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(penaltiesRouter);
 router.use(notificationsRouter);
 router.use(reportsRouter);
 router.use(documentsRouter);
+router.use(ocrRouter);
 
 export default router;
